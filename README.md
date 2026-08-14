@@ -1,4 +1,5 @@
 
+
 #二期内容推荐架构
 
 ## 1. 线上推荐引擎
@@ -29,6 +30,8 @@ recommendation engine是基于thrift的服务。它有两个接口，一个是�
 预先编写好的流量分配策略，根据uid/ip或随机的方式来进行算法插件的选择
       * 获取当前用户的user profile，这部分也要有in-memory的LRU cache，以降低对UP存储的压力
    * Algo plugins
+      * Plugin Loader
+         * 基于dlopen动态加载算法插件（.so文件），内置后台线程定期重载配置（默认1小时），支持运行时热更新算法策略。
       * ItemSelection plugin
          * 根据给定的user profile和item list，应用一些策略（topic matching, named entity matching, etc）来做初步的选取，返回结果为当前user profile, 粗筛过的item list，以及一些中间分数
       * ItemScoring plugin
@@ -65,5 +68,3 @@ recommendation engine是基于thrift的服务。它有两个接口，一个是�
 ### 5. HBase存储与线上机房本地cache
    * HBase使用数据中心的实例
    * 线上cache需要再部署redis或mc
-
-
